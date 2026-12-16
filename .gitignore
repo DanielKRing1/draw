@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.npm-cache/
+test-results/
+playwright-report/
+
+.benchmark-venv/
+benchmarks/data/
+
+# Pinned optional model provisioned from a release asset
+public/models/anime2sketch-improved-9e87c13f83558a8a.onnx
