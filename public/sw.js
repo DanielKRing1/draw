@@ -129,6 +129,7 @@ self.addEventListener("message", (event) => {
           if (!(await complete(version)))
             throw Error("Download the complete update first");
           await state((s) => {
+            if (s.selected === version) return s;
             if (s.pending !== version)
               throw Error("This update is no longer pending");
             return { selected: version, pending: null };
