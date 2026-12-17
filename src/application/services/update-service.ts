@@ -15,6 +15,19 @@ export class UpdateService {
   download(version: string) {
     return this.assets.install(version);
   }
+  /** Select a complete release for the next navigation without reloading this tab. */
+  async stageUpdate() {
+    const latest = await this.assets.check();
+    const current = await this.assets.status();
+    if (current.selected === latest.version) return current;
+    const downloaded = await this.assets.install(latest.version);
+    if (downloaded.selected === latest.version && downloaded.ready)
+      return downloaded;
+    if (downloaded.pending !== latest.version)
+      throw Error("The update is not ready. Your running page has been kept.");
+    await this.assets.apply(latest.version);
+    return this.assets.status();
+  }
   async update(
     runningVersion: string,
     save: () => Promise<void>,

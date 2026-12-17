@@ -38,7 +38,10 @@ export class BrowserAssetStore implements AssetStore {
     return this.message("INSTALL", version);
   }
   async check(): Promise<ReleaseInfo> {
-    const response = await fetch("/latest.json", { cache: "no-store" });
+    const response = await fetch("/latest.json", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
     if (!response.ok) throw Error("Cannot check for updates while offline.");
     const data = (await response.json()) as ReleaseInfo;
     if (!/^[a-zA-Z0-9-]+$/.test(data.version))
